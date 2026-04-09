@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Unlock Secret</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Italianno&family=Playwrite+AU+TAS:wght@100..400&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="../assets/Corner.png">
+  <link rel="stylesheet" href="../css/unlock.css" />
+</head>
+<body>
+  <!-- Corner decorations -->
+  <img src="../assets/Corner.png" class="corner corner-top-left" alt="" width="250" height="250">
+  <img src="../assets/Corner.png" class="corner corner-top-right" alt="" width="250" height="250">
+  <img src="../assets/Corner.png" class="corner corner-bottom-left" alt="" width="250" height="250">
+  <img src="../assets/Corner.png" class="corner corner-bottom-right" alt="" width="250" height="250">
+  
+  <div class="unlock-container">
+    <div class="unlock-icon">🔐</div>
+    <h1 class="unlock-title">Đây là nơi nhập code.</h1>
+    <p class="unlock-subtitle">Người tạo lập đã trao cho bạn một đoạn mã? Hãy nhập nó ở dưới đây nhé.</p>
+    
+    <form id="unlockForm">
+      <input 
+        type="text" 
+        id="code-input" 
+        placeholder="" 
+        autocomplete="off"
+        autofocus
+      />
+      <div class="error-message" id="error-message">Bạn nhập sai code mất rùi... Cố gắng thử lại nhé!</div>
+      <button type="submit" class="unlock-btn">Xác nhận.</button>
+    </form>
+    
+    <a href="../index.html" class="back-link">Quay lại trang chủ.</a>
+  </div>
+
+  <script src="../js/unlock.js"></script>
+</body>
+</html>

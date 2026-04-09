@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <title>thaoquang2452_info</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Merriweather:wght@300;400;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* ====================== RESET & BASE ====================== */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Merriweather", serif;
+      }
+      body {
+        background: #ffffff;
+        color: #000000;
+        display: flex;
+        scroll-behavior: smooth;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      /* ====================== CUSTOM SCROLLBAR (Premium Dark + Cyan) ====================== */
+      /* Firefox */
+      html,
+      body {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(175, 240, 246, 0.65) rgba(255, 255, 255, 0.06);
+      }
+
+      .sidebar {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(175, 240, 246, 0.55) rgba(255, 255, 255, 0.05);
+      }
+
+      .gallery-container {
+        scrollbar-width: thin;
+        scrollbar-color: rgba(203, 251, 255, 0.7) rgba(255, 255, 255, 0.05);
+      }
+
+      /* Webkit (Chrome, Edge, Safari) */
+      /* Body/HTML vertical scrollbar */
+      html::-webkit-scrollbar,
+      body::-webkit-scrollbar {
+        width: 10px;
+        height: 10px;
+      }
+
+      html::-webkit-scrollbar-track,
+      body::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.06);
+        border-left: 1px solid rgba(34, 34, 34, 0.85);
+      }
+
+      html::-webkit-scrollbar-thumb,
+      body::-webkit-scrollbar-thumb {
+        border-radius: 999px;
+        background: linear-gradient(
+          180deg,
+          rgba(203, 251, 255, 0.9),
+          rgba(175, 240, 246, 0.55)
+        );
+        border: 1px solid rgba(34, 34, 34, 0.85);
+        box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+      }
+
+      html::-webkit-scrollbar-thumb:hover,
+      body::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(
+          180deg,
+          rgba(203, 251, 255, 1),
+          rgba(175, 240, 246, 0.75)
+        );
+        box-shadow: 0 0 14px rgba(175, 240, 246, 0.25);
+      }
+
+      html::-webkit-scrollbar-thumb:active,
+      body::-webkit-scrollbar-thumb:active {
+        background: linear-gradient(
+          180deg,
+          rgba(203, 251, 255, 1),
+          rgba(175, 240, 246, 0.95)
+        );
+        box-shadow: 0 0 18px rgba(175, 240, 246, 0.35);
+      }
+
+      html::-webkit-scrollbar-corner,
+      body::-webkit-scrollbar-corner {
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      /* Sidebar vertical scrollbar */
+      .sidebar::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      .sidebar::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .sidebar::-webkit-scrollbar-thumb {
+        border-radius: 999px;
+        background: linear-gradient(
+          180deg,
+          rgba(203, 251, 255, 0.75),
+          rgba(175, 240, 246, 0.4)
+        );
+        border: 1px solid rgba(34, 34, 34, 0.85);
+      }
+
+      .sidebar::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(
+          180deg,
+          rgba(203, 251, 255, 0.95),
+          rgba(175, 240, 246, 0.65)
+        );
+        box-shadow: 0 0 12px rgba(175, 240, 246, 0.22);
+      }
+
+      /* Gallery horizontal scrollbar */
+      .gallery-container::-webkit-scrollbar {
+        height: 8px;
+      }
+
+      .gallery-container::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 999px;
+      }
+
+      .gallery-container::-webkit-scrollbar-thumb {
+        border-radius: 999px;
+        background: linear-gradient(
+          90deg,
+          rgba(203, 251, 255, 0.85),
+          rgba(175, 240, 246, 0.55)
+        );
+        border: 1px solid rgba(34, 34, 34, 0.85);
+      }
+
+      .gallery-container::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(
+          90deg,
+          rgba(203, 251, 255, 1),
+          rgba(175, 240, 246, 0.75)
+        );
+        box-shadow: 0 0 12px rgba(175, 240, 246, 0.22);
+      }
+
+      .gallery-container::-webkit-scrollbar-thumb:active {
+        background: linear-gradient(
+          90deg,
+          rgba(203, 251, 255, 1),
+          rgba(175, 240, 246, 0.95)
+        );
+      }
+
+      section {
+        padding: 5rem 0;
+      }
+      h1 {
+        font-size: 1.5rem;
+        margin-bottom: 1.5rem;
+        font-weight: 700;
+      }
+      h2 {
+        font-size: 1.8rem;
+        margin-bottom: 1.25rem;
+        font-weight: 600;
+      }
+      h3 {
+        font-size: 1.3rem;
+        margin-top: 1.875rem;
+        margin-bottom: 0.9375rem;
+        font-weight: 600;
+        color: #000000;
+      }
+      p {
+        line-height: 1.8;
+        color: #000000;
+        margin-bottom: 0.75rem;
+      }
+      strong {
+        color: #000000;
+      }
+      .container {
+        width: 85%;
+        max-width: 1400px;
+        margin: auto;
+        padding: 2.5rem;
+        border-radius: 1.5rem;
+        background: rgba(255, 255, 255, 0.95);
+      } /* ====================== SIDEBAR ====================== */
+      .sidebar {
+        width: 280px;
+        background: #f5f5f5;
+        border-left: 1px solid #dddddd;
+        padding: 5rem 1.5rem 2.5rem;
+        position: fixed;
+        right: 0;
+        top: 0;
+        height: 100vh;
+        overflow-y: auto;
+        opacity: 0;
+        transform: translateX(100%);
+        transition: opacity 0.5s ease 0.15s, transform 0.5s ease 0.15s;
+      }
+      .sidebar.visible {
+        opacity: 1;
+        transform: translateX(0);
+      }
+      .sidebar h3 {
+        margin-bottom: 16px;
+        font-size: 1.1rem;
+        color: #000000;
+      }
+      .sidebar p {
+        font-size: 0.85rem;
+        color: #000000;
+        line-height: 1.6;
+      }
+      .sidebar-section {
+        margin-bottom: 30px;
+        padding-bottom: 20px;
+        border-bottom: 1px solid #dddddd;
+      }
+      .sidebar-section:last-child {
+        border-bottom: none;
+      }
+      .sidebar a {
+        color: #000000;
+        transition: color 0.2s;
+      }
+      .sidebar a:hover {
+        color: #555555;
+      } /* ====================== MAIN WRAPPER ====================== */
+      .main {
+        flex: 1;
+        margin-right: 280px;
+        background-image: url("assets/Background.png");
+        background-size: cover;
+        background-position: center top;
+        background-repeat: no-repeat;
+      } /* ====================== HEADER - Full Width ====================== */
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        z-index: 100;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid #dddddd;
+        opacity: 0;
+        transform: translateY(-100%);
+        transition: opacity 0.5s ease, transform 0.5s ease;
+        overflow: hidden; /* Contain corner decorations */
+      }
+      header.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      /* Header Corner Decorations */
+      .header-corner {
+        position: absolute;
+        height: 100%;
+        width: auto;
+        opacity: 0.8;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .header-corner-left {
+        left: 0;
+        top: 0;
+      }
+
+      .header-corner-right {
+        right: 0;
+        top: 0;
+        transform: scaleX(-1); /* Flip horizontal */
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 5rem;
+        position: relative;
+        z-index: 2; /* Above corner decorations */
+        width: 100%;
+      }
+      .logo {
+        font-weight: bold;
+        font-size: 1.2rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .logo-img {
+        height: 35px;
+        width: auto;
+      }
+      nav a {
+        margin-left: 30px;
+        font-size: 1rem;
+        color: #000000;
+        transition: color 0.2s;
+      }
+      nav a:hover {
+        color: #000000;
+      } /* ====================== HERO ====================== */ /* ===== HERO STATES ===== */ /* Landing state - Full screen */
+      body.landing {
+        height: 100vh;
+        overflow: hidden;
+      }
+      body.landing .hero {
+        height: 100vh;
+      }
+      body.scrolled {
+        overflow: auto;
+      } /* After scroll - Shrink down */
+      body.scrolled .hero {
+        transition: height 0.8s ease;
+        position: relative;
+        height: 65vh;
+      } /* Text animation when scrolled */
+      body.scrolled .hero h1 {
+        font-size: 1.2rem;
+        opacity: 0.85;
+        transition: all 0.6s ease;
+      } /* Blur overlay when scrolled */ /* body.scrolled .hero::after { background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(2px); transition: all 0.6s ease; } */
+      .hero {
+        width: 100%;
+        height: 100vh;
+        background-image: url("assets/hero.png");
+        background-size: cover;
+        background-position: center;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 50;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: height 0.8s ease, position 0.8s ease;
+      }
+      .hero::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: transparent;
+        transition: background 0.6s ease;
+      }
+      body.scrolled .hero::after {
+        background: rgba(255, 255, 255, 0.5);
+      }
+      .hero-content {
+        position: relative;
+        z-index: 1;
+        text-align: center;
+        padding: 0 24px;
+      }
+      .hero h1 {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+        color: #000000;
+        font-weight: 400;
+        font-style: italic;
+        opacity: 0;
+        transition: all 0.6s ease;
+      }
+      body.scrolled .hero h1 {
+        opacity: 1;
+      }
+      .hero p {
+        font-size: 1.1rem;
+        color: #000000;
+        max-width: 700px;
+        margin: 0 auto;
+        line-height: 1.9;
+      } /* Scroll Hint */
+      .scroll-hint {
+        position: absolute;
+        bottom: 2.5rem;
+        left: 50%;
+        transform: translateX(-50%);
+        color: rgba(50, 52, 63, 0.7);
+        font-size: 0.85rem;
+        text-align: center;
+        animation: fadeInOut 2s ease-in-out infinite;
+        transition: opacity 0.5s ease;
+        z-index: 2;
+        cursor: pointer;
+      }
+      .scroll-hint:hover {
+        color: rgba(0, 0, 0, 0.9);
+      }
+      body.scrolled .scroll-hint {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .scroll-hint::after {
+        content: "↓";
+        display: block;
+        font-size: 1.5rem;
+        margin-top: 8px;
+        animation: bounce 2s ease-in-out infinite;
+      }
+      @keyframes fadeInOut {
+        0%,
+        100% {
+          opacity: 0.5;
+        }
+        50% {
+          opacity: 1;
+        }
+      }
+      @keyframes bounce {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(10px);
+        }
+      } /* ====================== SECTIONS ====================== */
+      .section-title {
+        text-align: center;
+        margin-bottom: 50px;
+        color: #000000;
+      } /* Intro Layout */
+      .intro-layout {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 24px;
+        align-items: center;
+      }
+      .intro-img {
+        width: 280px;
+        border-radius: 12px;
+        object-fit: cover;
+      }
+      .intro-info p {
+        line-height: 1.9;
+        color: #000000;
+      }
+      .intro-text {
+        text-align: center;
+        max-width: 900px;
+        margin: 0 auto 40px;
+        font-size: 1rem;
+        color: #000000;
+      } /* ====================== GALLERY / SAMPLES ====================== */
+      .gallery-section {
+        margin-bottom: 60px;
+      }
+      .gallery-title {
+        text-align: center;
+        font-size: 1.4rem;
+        margin-bottom: 30px;
+        color: #000000;
+        font-weight: 500;
+      }
+      .gallery-container {
+        overflow-x: auto;
+        overflow-y: hidden;
+        white-space: nowrap;
+        padding: 20px 0;
+        scroll-behavior: smooth;
+      }
+      .gallery-track {
+        display: inline-flex;
+        gap: 20px;
+        align-items: center;
+      }
+      .gallery-track img {
+        height: 60vh;
+        width: auto;
+        object-fit: contain;
+        border-radius: 12px;
+        border: 2px solid #cccccc;
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+        cursor: grab;
+      }
+      .gallery-track img:hover {
+        transform: scale(1.02);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
+      }
+      .gallery-track img:active {
+        cursor: grabbing;
+      }
+      .gallery-track-small img {
+        height: 45vh;
+      } /* Scrollbar styling */
+      .gallery-container::-webkit-scrollbar {
+        height: 8px;
+      }
+      .gallery-container::-webkit-scrollbar-track {
+        background: #4e4e4e;
+        border-radius: 4px;
+      }
+      .gallery-container::-webkit-scrollbar-thumb {
+        background: #afafaf;
+        border-radius: 4px;
+      }
+      .gallery-container::-webkit-scrollbar-thumb:hover {
+        background: #e3e3e3;
+      } /* ====================== TERMS OF SERVICE ====================== */
+      .tos-content {
+        max-width: 900px;
+        margin: 0 auto;
+      }
+      .tos-section {
+        margin-bottom: 40px;
+      }
+      .tos-section h3 {
+        color: #000000;
+        margin-bottom: 15px;
+        font-size: 1.2rem;
+      }
+      .tos-section p {
+        margin: 10px 0;
+        padding-left: 10px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+        background: rgba(0, 0, 0, 0.03);
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      table th,
+      table td {
+        border: 1px solid #cccccc;
+        padding: 12px 15px;
+        text-align: center;
+      }
+      table th {
+        background: #e5e5e5;
+        color: #000000;
+        font-weight: 600;
+      }
+      table td {
+        color: #000000;
+      }
+      table tbody tr:hover {
+        background: rgba(0, 0, 0, 0.05);
+      }
+      .pricing-note {
+        background: rgba(0, 0, 0, 0.05);
+        padding: 15px;
+        border-radius: 8px;
+        border-left: 3px solid #555555;
+        margin: 20px 0;
+      } /* ====================== CONTACT ====================== */
+      .contact-info {
+        text-align: center;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+      .contact-links {
+        display: flex;
+        justify-content: center;
+        gap: 40px;
+        flex-wrap: wrap;
+        margin-top: 30px;
+      }
+      .contact-item {
+        font-size: 1.1rem;
+        color: #000000;
+        font-weight: 500;
+      } /* ====================== SECRET LINK ====================== */
+      .secret-link {
+        display: block;
+        text-align: center;
+        padding: 30px 0;
+        font-size: 1.8rem;
+        text-decoration: none;
+        opacity: 0.3;
+        transition: all 0.3s ease;
+        filter: grayscale(100%);
+      }
+      .secret-link:hover {
+        opacity: 1;
+        filter: grayscale(0%);
+        transform: scale(1.3) rotate(10deg);
+      } /* ====================== FOOTER ====================== */
+      footer {
+        border-top: 1px solid #dddddd;
+        padding: 30px 0;
+        text-align: center;
+        color: #000000;
+        font-size: 0.9rem;
+        background: #f5f5f5;
+      } /* ====================== RESPONSIVE ====================== */
+      @media (max-width: 1024px) {
+        .sidebar {
+          display: none;
+        }
+        .main {
+          margin-right: 0;
+        }
+        .secret-link {
+          right: 20px;
+        }
+      }
+      @media (max-width: 768px) {
+        .hero h1 {
+          font-size: 1.3rem;
+        }
+        .hero p {
+          font-size: 0.95rem;
+        }
+        h1 {
+          font-size: 1.3rem;
+        }
+        h2 {
+          font-size: 1.1rem;
+        }
+        .container {
+          width: 95%;
+          padding: 1.5rem;
+          border-radius: 1rem;
+        }
+        section {
+          padding: 3rem 0;
+        }
+        .intro-layout {
+          grid-template-columns: 1fr;
+          gap: 1.875rem;
+        }
+        .intro-img {
+          width: 100%;
+          max-width: 280px;
+          margin: 0 auto;
+          display: block;
+        }
+        nav a {
+          margin-left: 0.9375rem;
+          font-size: 0.8rem;
+        }
+        .header-inner {
+          padding: 0 1rem;
+        }
+        .logo {
+          font-size: 1rem;
+        }
+        .logo-img {
+          height: 28px;
+        }
+        .gallery-track img {
+          height: 50vh;
+        }
+        .gallery-track-small img {
+          height: 35vh;
+        }
+        .contact-links {
+          flex-direction: column;
+          gap: 20px;
+        }
+      }
+    </style>
+  </head>
+  <body class="landing">
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="sidebar-section">
+        <h3>Quick Info</h3>
+        <p>Artist: Thao Quang</p>
+        <p>Style: Sketch/Concept Art</p>
+        <p>Commission: Closed</p>
+      </div>
+      <div class="sidebar-section">
+        <h3>Social Links</h3>
+        <p>
+          <a href="https://www.facebook.com/loha2452/" target="_blank"
+            >Facebook: Thao Quang</a
+          >
+        </p>
+        <p>
+          <a href="https://instagram.com/thaoquang2452" target="_blank"
+            >Instagram: @thaoquang2452</a
+          >
+        </p>
+      </div>
+      <div class="sidebar-section">
+        <h3>Services</h3>
+        <p>• Character Design</p>
+        <p>• Weapon Design</p>
+        <p>• Cards Illustrations</p>
+        <p>• Splash Art Illustrations</p>
+      </div>
+    </aside>
+
+    <!-- HEADER - Full Width -->
+    <header>
+      <!-- Corner Decorations -->
+      <img
+        src="assets/Cornerheader.png"
+        alt=""
+        class="header-corner header-corner-left"
+      />
+      <img
+        src="assets/Cornerheader.png"
+        alt=""
+        class="header-corner header-corner-right"
+      />
+
+      <div class="container header-inner">
+        <div class="logo">
+          <img src="assets/logo.png" alt="Logo" class="logo-img" /> Thao Quang
+        </div>
+        <nav>
+          <a href="#intro">Giới thiệu</a> <a href="#samples">Samples</a>
+          <a href="#terms">TOS</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <div class="main">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="hero-content">
+          <h1>"I illustrate what words can't hold"</h1>
+        </div>
+        <div class="scroll-hint">scroll to enter</div>
+      </section>
+      <!-- INTRO SECTION -->
+      <section id="intro">
+        <div class="container">
+          <h1 class="section-title">Giới thiệu</h1>
+          <div class="intro-layout">
+            <img
+              src="assets/artist_picture.png"
+              alt="Artist Profile"
+              class="intro-img"
+            />
+            <div class="intro-info">
+              <p>Chào các bạn nhé, mình Thao Quang đây.</p>
+              <p>
+                Mình sinh năm 2004, đang là sinh viên học tập, làm việc ở Hà
+                Nội.
+              </p>
+              <p>
+                Mình là một họa sĩ nhỏ và cũng là một lập trình viên nghiệp dư.
+                Mỗi nét vẽ đều là một phần tâm hồn mình gửi gắm, và mỗi dòng
+                code cũng là cách mình kể những câu chuyện riêng. Hy vọng các
+                bạn sẽ cảm được tình cảm nhỏ nhoi và nhận lại niềm vui từ những
+                tác phẩm của mình ♡
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- SAMPLES -->
+      <section id="samples">
+        <div class="container">
+          <h1 class="section-title">Samples</h1>
+          <p class="intro-text">
+            Dưới đây là một số tác phẩm của mình. Mong các bạn sẽ thích!<br />
+            Hãy cuộn thanh ngang để xem thêm nhé.
+          </p>
+          <!-- Cards Gallery -->
+          <div class="gallery-section">
+            <h2 class="gallery-title">--- Cards ---</h2>
+            <div class="gallery-container">
+              <div class="gallery-track">
+                <img src="assets/sample1.png" alt="Card Artwork 1" />
+                <img src="assets/sample5.png" alt="Card Artwork 5" />
+                <img src="assets/sample2.png" alt="Card Artwork 2" />
+                <img src="assets/sample3.png" alt="Card Artwork 3" />
+                <img src="assets/sample4.png" alt="Card Artwork 4" />
+                <img src="assets/sample8.png" alt="Card Artwork 8" />
+                <img src="assets/sample6.png" alt="Card Artwork 6" />
+                <img src="assets/sample7.png" alt="Card Artwork 7" />
+                <img src="assets/sample9.png" alt="Card Artwork 9" />
+                <img src="assets/sample10.png" alt="Card Artwork 10" />
+              </div>
+            </div>
+          </div>
+          <!-- Splash Arts Gallery -->
+          <div class="gallery-section">
+            <h2 class="gallery-title">--- Splash Arts ---</h2>
+            <div class="gallery-container">
+              <div class="gallery-track gallery-track-small">
+                <img src="assets/nsample1.png" alt="Splash Art 1" />
+                <img src="assets/nsample0.png" alt="Splash Art 0" />
+                <img src="assets/nsample3.png" alt="Splash Art 3" />
+                <img src="assets/nsample4.png" alt="Splash Art 4" />
+                <img src="assets/nsample5.png" alt="Splash Art 5" />
+                <img src="assets/nsample6.png" alt="Splash Art 6" />
+              </div>
+            </div>
+          </div>
+          <!-- Personal Works Gallery -->
+          <div class="gallery-section">
+            <h2 class="gallery-title">--- Tranh vẽ cá nhân ---</h2>
+            <div class="gallery-container">
+              <div class="gallery-track gallery-track-small">
+                <img src="assets/csample1.png" alt="Personal Artwork 1" />
+                <img src="assets/csample2.png" alt="Personal Artwork 2" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- TERMS OF SERVICE -->
+      <section id="terms">
+        <div class="container">
+          <h1 class="section-title">Terms Of Service</h1>
+          <div class="tos-content">
+            <!-- Section 1 -->
+            <div class="tos-section">
+              <h3>1. Mục đích sử dụng sản phẩm</h3>
+              <p>
+                - Dùng cho OC, mascot, đăng tải trên trang cá nhân, in ấn, làm
+                đồ thủ công,… phi lợi nhuận.
+              </p>
+              <p>
+                - Ảnh bìa web, bìa tiểu thuyết, in ấn, làm đồ thủ công,… mang
+                lại lợi nhuận từ tranh vẽ.
+              </p>
+            </div>
+            <!-- Section 2 -->
+            <div class="tos-section">
+              <h3>2. Phương thức thanh toán</h3>
+              <p>- Chỉ nhận chuyển khoản qua ngân hàng hoặc Visa.</p>
+            </div>
+            <!-- Section 3 -->
+            <div class="tos-section">
+              <h3>3. Quy trình làm việc</h3>
+              <p>
+                Flow: Trao đổi → Sketch thô → Sửa → Duyệt → Cọc 50% → Full vẽ →
+                Hoàn thành 50% còn lại.
+              </p>
+              <p>
+                - Khách comm vui lòng trình bày yêu cầu chi tiết: nhân vật, ý
+                tưởng, hình ảnh, references (bắt buộc).
+              </p>
+              <p>
+                - Mình sẽ chỉ sửa 60% sketch, tối đa 3 lần; mỗi lần sửa thêm
+                20k.
+              </p>
+              <p>- Khách comm vui lòng xem kỹ bản thảo trước khi duyệt.</p>
+              <p>
+                - Sau khi duyệt, mọi yêu cầu sửa đổi mình sẽ tính thêm 20k/lần.
+              </p>
+              <p>- Mình không nhận chép tranh, vẽ đè vì vấn đề bản quyền.</p>
+            </div>
+            <!-- Section 4 -->
+            <div class="tos-section">
+              <h3>4. Cá nhân người vẽ</h3>
+              <p>- Trội nhất: Sketch/Concept Art.</p>
+              <p>- Không vẽ: NSFW, chính trị, tôn giáo, bạo lực, tình dục…</p>
+              <p>
+                - Mình sẽ hủy comm nếu khách comm đòi hỏi yêu cầu quá đáng hoặc
+                có thái độ khiếm nhã tới mình, người thân mình và đất nước của
+                mình.
+              </p>
+            </div>
+            <!-- Section 5 -->
+            <div class="tos-section">
+              <h3>5. Thời gian hoàn thành</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Giai đoạn</th>
+                    <th>Đơn giản</th>
+                    <th>Phức tạp</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Sketch</td>
+                    <td>2 → 5 ngày</td>
+                    <td>4 → 7 ngày</td>
+                  </tr>
+                  <tr>
+                    <td>Full</td>
+                    <td>10 → 16 ngày</td>
+                    <td>21 → 75 ngày</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <!-- Section 6 -->
+            <div class="tos-section">
+              <h3>6. Bảng giá</h3>
+              <div class="pricing-note">
+                <p>
+                  <strong>Lưu ý:</strong> <strong>Min</strong> = chỉ có nhân
+                  vật, <strong>Max</strong> = nhân vật + background. Char mini
+                  rẻ hơn char trưởng thành 40%.
+                </p>
+              </div>
+              <h3>Sketch Color Normal</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Phân loại</th>
+                    <th>Head</th>
+                    <th>Burst</th>
+                    <th>Half</th>
+                    <th>Full</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Cá nhân</td>
+                    <td>Đóng</td>
+                    <td>Đóng</td>
+                    <td>300-1000</td>
+                    <td>480-1300</td>
+                  </tr>
+                  <tr>
+                    <td>Thương mại</td>
+                    <td>250%</td>
+                    <td>250%</td>
+                    <td>250%</td>
+                    <td>250%</td>
+                  </tr>
+                  <tr>
+                    <td>Khẩn cấp</td>
+                    <td>150%</td>
+                    <td>150%</td>
+                    <td>150%</td>
+                    <td>150%</td>
+                  </tr>
+                </tbody>
+              </table>
+              <h3>Sketch Color Card</h3>
+              <table>
+                <thead>
+                  <tr>
+                    <th>Phân loại</th>
+                    <th>Giá</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Cá nhân</td>
+                    <td>300 (cố định)</td>
+                  </tr>
+                  <tr>
+                    <td>Thương mại</td>
+                    <td>250%</td>
+                  </tr>
+                  <tr>
+                    <td>Khẩn cấp</td>
+                    <td>150%</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- SECRET LINK -->
+      <a href="pages/unlock.html" class="secret-link">✨</a>
+      <!-- FOOTER -->
+      <footer>© 2025 thaoquang2452 • Artist Portfolio</footer>
+    </div>
+    <script>
+      const header = document.querySelector("header");
+      const sidebar = document.querySelector(".sidebar");
+      const hint = document.querySelector(".scroll-hint");
+      const mainContent = document.querySelector(".main");
+
+      let isLanding = true;
+      let isEntering = false;
+
+      // Parallax effect for main background
+      window.addEventListener("scroll", () => {
+        const scrollY = window.scrollY;
+        // Move background at 50% speed of scroll (parallax effect)
+        if (mainContent) {
+          mainContent.style.backgroundPositionY = scrollY * 0.5 + "px";
+        }
+      });
+
+      function enterSite(scrollTo = null) {
+        if (!isLanding || isEntering) return;
+        isEntering = true;
+        isLanding = false;
+
+        document.body.classList.remove("landing");
+        document.body.classList.add("scrolled");
+
+        header.classList.add("visible");
+        if (sidebar) sidebar.classList.add("visible");
+
+        // Cho browser kịp apply overflow:auto rồi mới scroll
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            if (scrollTo) {
+              scrollTo.scrollIntoView({ behavior: "smooth", block: "start" });
+            } else {
+              // Cuộn nhẹ xuống để "wheel 1 lần" có hiệu ứng cuộn thật
+              window.scrollTo({ top: 120, behavior: "smooth" });
+            }
+            // unlock
+            setTimeout(() => (isEntering = false), 350);
+          });
+        });
+      }
+
+      // 1) Desktop trackpad/mouse: wheel = enter + scroll luôn
+      window.addEventListener(
+        "wheel",
+        (e) => {
+          if (isLanding && e.deltaY > 0) {
+            e.preventDefault(); // chặn hành vi mặc định trong landing
+            enterSite();
+          }
+        },
+        { passive: false }
+      );
+
+      // 2) Mobile: swipe lên = enter + scroll luôn
+      let touchStartY = 0;
+      window.addEventListener(
+        "touchstart",
+        (e) => {
+          touchStartY = e.touches[0].clientY;
+        },
+        { passive: true }
+      );
+
+      window.addEventListener(
+        "touchmove",
+        (e) => {
+          if (!isLanding) return;
+          const dy = touchStartY - e.touches[0].clientY;
+          if (dy > 10) {
+            e.preventDefault();
+            enterSite();
+          }
+        },
+        { passive: false }
+      );
+
+      // 3) Click hint: enter + scroll tới intro cho "đã"
+      if (hint) {
+        hint.addEventListener("click", () => {
+          const intro = document.querySelector("#intro");
+          enterSite(intro);
+        });
+      }
+
+      // 4) Quay về landing khi scroll lên top
+      window.addEventListener("scroll", () => {
+        if (!isLanding && window.scrollY === 0 && !isEntering) {
+          isLanding = true;
+          document.body.classList.add("landing");
+          document.body.classList.remove("scrolled");
+          header.classList.remove("visible");
+          if (sidebar) sidebar.classList.remove("visible");
+        }
+      });
+
+      // 5) Smooth scrolling menu
+      document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+        anchor.addEventListener("click", (e) => {
+          e.preventDefault();
+          const target = document.querySelector(anchor.getAttribute("href"));
+          if (target)
+            target.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
+      // 6) Gallery drag scroll (giữ nguyên của bạn, nhưng tách dòng cho sạch)
+      const galleries = document.querySelectorAll(".gallery-container");
+      galleries.forEach((gallery) => {
+        let isDown = false;
+        let startX = 0;
+        let scrollLeft = 0;
+
+        gallery.addEventListener("mousedown", (e) => {
+          isDown = true;
+          startX = e.pageX - gallery.offsetLeft;
+          scrollLeft = gallery.scrollLeft;
+        });
+
+        ["mouseleave", "mouseup"].forEach((evt) =>
+          gallery.addEventListener(evt, () => (isDown = false))
+        );
+
+        gallery.addEventListener("mousemove", (e) => {
+          if (!isDown) return;
+          e.preventDefault();
+          const x = e.pageX - gallery.offsetLeft;
+          const walk = (x - startX) * 2;
+          gallery.scrollLeft = scrollLeft - walk;
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,376 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Merriweather", serif;
+  font-size: 0.9rem;
+  font-style: normal;
+  color: #dbdbdb;
+  scroll-behavior: smooth;
+}
+
+html {
+  scroll-padding-top: 100px; /* chiều cao navbar */
+  scroll-behavior: smooth; /* scroll mượt */
+}
+
+body {
+  background: url("../assets/hero.png") no-repeat center center fixed;
+  background-size: cover;
+  color: #dfdfdf;
+  line-height: 1.6;
+  transition: filter 0.3s ease;
+}
+
+body.overlay {
+  filter: brightness(50%);
+}
+
+/* overlay mờ khi scroll */
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0); /* mặc định trong suốt */
+  pointer-events: none;
+  transition: background 0.3s ease;
+  z-index: 1;
+}
+
+/* container thông tin nằm trên overlay */
+.container {
+  position: relative;
+  z-index: 2; /* luôn trên overlay */
+  max-width: 1100px;
+  margin: 40px auto;
+  padding: 0 20px 20px 20px;
+  background: rgba(0, 0, 0, 0.7); /* nửa trong suốt để text nổi bật */
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  top: 700px;
+  padding-top: 30px;
+}
+
+h1 {
+  font-size: 1.5rem;
+  text-align: center;
+  margin-bottom: 20px;
+  font-family: "Merriweather", serif;
+  font-weight: 550;
+}
+
+.intro {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+h2 {
+  margin-top: 25px;
+  margin-bottom: 10px;
+  color: #e7e7e7;
+  padding-bottom: 5px;
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+.normal {
+  text-align: left;
+  font-weight: 400;
+}
+
+.contact-info {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 40px;
+}
+
+.normal_special {
+  text-align: left;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+h3 {
+  margin-top: 15px;
+  margin-bottom: 5px;
+  color: #ededed;
+}
+
+p {
+  margin: 0px 20px 0px 20px;
+}
+
+ol {
+  padding-left: 20px;
+  margin-bottom: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+table,
+th,
+td {
+  border: 1px solid #ccc;
+}
+
+th,
+td {
+  padding: 8px 12px;
+  text-align: center;
+}
+
+th {
+  background: #3a383c;
+}
+
+hr {
+  margin: 30px 0;
+  border: none;
+  border-top: 2px solid #ccc;
+}
+
+/* Navbar */
+.navbar {
+  position: fixed; /* cứng trên cùng */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 60px; /* chiều cao navbar */
+  background-color: #131313;
+  display: flex;
+  align-items: center;
+  z-index: 1000; /* luôn trên content */
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+}
+
+.nav-container {
+  max-width: 100%;
+  margin: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px; /* padding 2 bên */
+}
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  color: #fff;
+  text-decoration: none;
+  font-size: 1.2rem;
+  gap: 10px;
+}
+
+.logo-img {
+  height: 40px; /* chỉnh size logo */
+  width: auto;
+}
+
+.nav-menu {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+  font-size: 1rem;
+  align-items: center;
+}
+
+.nav-menu li a {
+  color: #acacac;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.nav-menu li a:hover {
+  color: #ffffff;
+}
+
+.hero-section {
+  position: relative;
+  width: 100%;
+  height: 80vh; /* chiều cao hero */
+  overflow: hidden;
+  background-color: #000; /* background đằng sau */
+}
+
+.hero_img {
+  position: relative;
+  width: auto;
+  height: 100%;
+  display: block;
+  transition:
+    transform 0.3s ease-out,
+    opacity 0.3s ease-out;
+}
+
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease-out;
+}
+
+.note {
+  font-size: 0.9rem;
+  color: #666;
+  margin-top: 5px;
+  text-align: center;
+}
+
+/* Samples / Gallery */
+#gallery {
+  overflow-x: auto;
+  overflow-y: hidden;
+  white-space: nowrap;
+  padding: 20px 0;
+  max-width: 1000px;
+  margin: 0 auto;
+  background-color: transparent;
+  padding: 10px;
+  border-radius: 12px;
+  scroll-behavior: smooth;
+  padding-bottom: 20px;
+}
+
+.gallery-track {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.gallery-track-2 {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.gallery-track img {
+  height: 60vh;
+  width: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  border: 2px solid #276280;
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+  cursor: grab;
+}
+
+.gallery-track-2 img {
+  height: 45vh;
+  width: auto;
+  object-fit: contain;
+  border-radius: 12px;
+  transition:
+    transform 0.4s ease,
+    box-shadow 0.4s ease;
+  cursor: grab;
+}
+
+.gallery-track img:active {
+  cursor: grabbing;
+}
+
+.gallery-track-2 img:active {
+  cursor: grabbing;
+}
+
+/* Secret link */
+.secret-link {
+  position: fixed;
+  bottom: 15px;
+  right: 30px;
+  font-size: 1.5rem;
+  text-decoration: none;
+  opacity: 0.3;
+  transition: all 0.3s ease;
+  filter: grayscale(100%);
+  z-index: 999;
+}
+
+.secret-link:hover {
+  opacity: 1;
+  filter: grayscale(0%);
+  transform: scale(1.3) rotate(10deg);
+}
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 10px;
+  background: #0a0a0a;
+  color: #777;
+}
+
+/* Toàn bộ thanh cuộn */
+::-webkit-scrollbar {
+  height: 8px; /* chiều cao scrollbar ngang */
+  width: 8px; /* chiều rộng scrollbar dọc */
+}
+
+/* Nền thanh cuộn */
+::-webkit-scrollbar-track {
+  background: #4e4e4e;
+  border-radius: 4px;
+}
+
+/* Phần có thể kéo (thumb) */
+::-webkit-scrollbar-thumb {
+  background: #afafaf; /* màu thanh kéo */
+  border-radius: 4px; /* bo góc thanh kéo */
+}
+
+/* Khi hover vào thanh kéo */
+::-webkit-scrollbar-thumb:hover {
+  background: #e3e3e3; /* màu đậm hơn khi hover */
+}
+
+/* --- Đa ngôn ngữ (Bilingual) --- */
+html[lang="vi"] .lang-en {
+  display: none !important;
+}
+html[lang="en"] .lang-vi {
+  display: none !important;
+}
+
+.lang-switcher {
+  display: inline-flex;
+  gap: 8px;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 4px 12px;
+  border-radius: 20px;
+  margin-left: 15px;
+}
+
+.lang-btn {
+  background: none;
+  border: none;
+  color: #777;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.85rem;
+  transition: color 0.3s;
+}
+
+.lang-btn.active,
+.lang-btn:hover {
+  color: #fff;
+}
+
+.lang-divider {
+  color: #777;
+  font-size: 0.85rem;
+}
